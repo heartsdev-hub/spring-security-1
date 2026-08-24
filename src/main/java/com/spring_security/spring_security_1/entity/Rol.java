@@ -13,7 +13,12 @@ public enum Rol {
                     Permission.CATEGORIA_READ,
                     Permission.CATEGORIA_CREATE,
                     Permission.CATEGORIA_UPDATE,
-                    Permission.CATEGORIA_DELETE
+                    Permission.CATEGORIA_DELETE,
+
+                    Permission.PRODUCTO_READ,
+                    Permission.PRODUCTO_CREATE,
+                    Permission.PRODUCTO_UPDATE,
+                    Permission.PRODUCTO_DELETE
             )
     ),
     USER(

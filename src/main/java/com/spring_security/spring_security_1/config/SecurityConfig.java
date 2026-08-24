@@ -39,6 +39,11 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.POST,"/api/v1/categoria/**").hasAuthority(Permission.CATEGORIA_CREATE.name())
                                 .requestMatchers(HttpMethod.PUT,"/api/v1/categoria/**").hasAuthority(Permission.CATEGORIA_UPDATE.name())
                                 .requestMatchers(HttpMethod.DELETE,"/api/v1/categoria/**").hasAuthority(Permission.CATEGORIA_DELETE.name())
+
+                                .requestMatchers(HttpMethod.GET,"/api/v1/producto/**").hasAuthority(Permission.PRODUCTO_READ.name())
+                                .requestMatchers(HttpMethod.POST,"/api/v1/producto/**").hasAuthority(Permission.PRODUCTO_CREATE.name())
+                                .requestMatchers(HttpMethod.PUT,"/api/v1/producto/**").hasAuthority(Permission.PRODUCTO_UPDATE.name())
+                                .requestMatchers(HttpMethod.DELETE,"/api/v1/producto/**").hasAuthority(Permission.PRODUCTO_DELETE.name())
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

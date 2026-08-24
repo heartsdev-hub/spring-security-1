@@ -20,4 +20,10 @@ public class GlobalExceptionHandler {
                 new ApiResult<>(false, exception.getMessage(), null)
         );
     }
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ApiResult<Void>> handleResourceNotFoundException(ResourceNotFoundException ex){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+                new ApiResult<>(false, ex.getMessage(),null)
+        );
+    }
 }
