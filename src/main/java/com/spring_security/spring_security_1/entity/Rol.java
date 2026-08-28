@@ -18,13 +18,24 @@ public enum Rol {
                     Permission.PRODUCTO_READ,
                     Permission.PRODUCTO_CREATE,
                     Permission.PRODUCTO_UPDATE,
-                    Permission.PRODUCTO_DELETE
+                    Permission.PRODUCTO_DELETE,
+
+                    Permission.CLIENTE_READ,
+                    Permission.CLIENTE_CREATE,
+                    Permission.CLIENTE_UPDATE,
+                    Permission.CLIENTE_DELETE,
+
+                    Permission.COMPRA_READ,
+                    Permission.COMPRA_CREATE,
+                    Permission.COMPRA_UPDATE,
+                    Permission.COMPRA_DELETE
             )
     ),
     USER(
             Set.of(
                     Permission.USUARIO_READ,
-                    Permission.CATEGORIA_READ
+                    Permission.CATEGORIA_READ,
+                    Permission.CLIENTE_READ
             )
     );
 

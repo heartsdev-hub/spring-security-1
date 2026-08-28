@@ -44,6 +44,16 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.POST,"/api/v1/producto/**").hasAuthority(Permission.PRODUCTO_CREATE.name())
                                 .requestMatchers(HttpMethod.PUT,"/api/v1/producto/**").hasAuthority(Permission.PRODUCTO_UPDATE.name())
                                 .requestMatchers(HttpMethod.DELETE,"/api/v1/producto/**").hasAuthority(Permission.PRODUCTO_DELETE.name())
+
+                                .requestMatchers(HttpMethod.GET,"/api/v1/cliente/**").hasAuthority(Permission.CLIENTE_READ.name())
+                                .requestMatchers(HttpMethod.POST,"/api/v1/cliente/**").hasAuthority(Permission.CLIENTE_CREATE.name())
+                                .requestMatchers(HttpMethod.PUT,"/api/v1/cliente/**").hasAuthority(Permission.CLIENTE_UPDATE.name())
+                                .requestMatchers(HttpMethod.DELETE,"/api/v1/cliente/**").hasAuthority(Permission.CLIENTE_DELETE.name())
+
+                                .requestMatchers(HttpMethod.GET,"/api/v1/compra/**").hasAuthority(Permission.COMPRA_READ.name())
+                                .requestMatchers(HttpMethod.POST,"/api/v1/compra/**").hasAuthority(Permission.COMPRA_CREATE.name())
+                                .requestMatchers(HttpMethod.PUT,"/api/v1/compra/**").hasAuthority(Permission.COMPRA_UPDATE.name())
+                                .requestMatchers(HttpMethod.DELETE,"/api/v1/compra/**").hasAuthority(Permission.COMPRA_DELETE.name())
                                 .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

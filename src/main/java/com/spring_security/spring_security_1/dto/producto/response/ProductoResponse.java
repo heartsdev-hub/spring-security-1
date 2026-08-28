@@ -13,5 +13,6 @@ public class ProductoResponse {
     private UUID id;
     private String nombre;
     private BigDecimal precio;
+    private int stock;
     private String categoria;
 }

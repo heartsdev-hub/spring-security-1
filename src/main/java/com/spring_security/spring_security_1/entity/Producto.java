@@ -18,7 +18,7 @@ public class Producto {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     private String nombre;
-    private BigDecimal precio;
+    private double precio;
     private int stock;
     @ManyToOne(
             fetch = FetchType.EAGER

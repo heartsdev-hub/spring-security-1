@@ -12,6 +12,7 @@ import com.spring_security.spring_security_1.repository.CategoriaRepository;
 import com.spring_security.spring_security_1.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -24,6 +25,16 @@ public class ProductoService {
         this.productoRepository = productoRepository;
         this.categoriaRepository = categoriaRepository;
         this.productoMapper = productoMapper;
+    }
+    public ApiResult<List<ProductoResponse>>allProduct(){
+        List<Producto> productos = productoRepository.findAll();
+        return new ApiResult<>(
+                true,
+                "Lista de proveedores",
+                productos.stream().map(
+                        productoMapper::toProductoResponse
+                ).toList()
+        );
     }
     public ApiResult<ProductoResponse> addProduct(ProductoCreateRequest productoCreateRequest){
         UUID uuid;
